@@ -20,5 +20,29 @@ public class InicioController {
 		
 		return "Resultado: " + nombres.toString();
 	}
+	
+	@GetMapping("/hola")
+	public String saludo() {
+		
+		return "Hola Buenos Días";
+	}
 
+	@GetMapping("/adios")
+	public String despedida() {
+		
+		return "Adiós <br>Buenas <br>Tardes" +
+			   "<br><br>" +
+			   "<table border=\"1\">" +
+			   "<tr>" +
+			   "<td>Nombre</td><td>Nota</td>" +
+			   "</tr>" +
+			   "<tr>" +
+			   "<td>Niguel</td><td>10</td>" +
+			   "</tr>" +
+			   "<tr>" +
+			   "<td>Ivan</td><td>3</td>" +
+			   "</tr>" +
+			   "</table>";
+	}
+	
 }

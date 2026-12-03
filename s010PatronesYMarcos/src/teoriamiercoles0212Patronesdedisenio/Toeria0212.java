@@ -1,4 +1,4 @@
-package teoriatunes0212Patronesdedisenio;
+package teoriamiercoles0212Patronesdedisenio;
 
 public class Toeria0212 {
 
@@ -7,8 +7,6 @@ public class Toeria0212 {
 		//ejemploSingleton();
 		//ejemploSingleton2();
 		//factoryMethod();
-		
-		
 	}
 
 	public static void factoryMethod() {

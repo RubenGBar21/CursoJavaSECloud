@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
 
-public interface TeconlogiaRepository extends JpaRepository<Tecnologia, Long> {
+public interface TecnologiaRepository extends JpaRepository<Tecnologia, Long> {
 
 	@Query("""
 

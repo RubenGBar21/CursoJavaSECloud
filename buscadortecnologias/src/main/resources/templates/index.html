@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+	body {
+		font-family: Arial;
+		background-color: #f2f2f2;
+		margin: 40px;
+	}
+	
+	.contenedor {
+		background: white;
+		padding: 25px;
+		border-radius: 10px;
+		max-width: 1000px;
+		margin: auto;
+	}
+	
+	h1 {
+		text-align: center;
+		color: #234;
+	}
+	
+	input {
+		padding: 10px;
+		width: 70%;
+	}
+	
+	button {
+		padding: 10px 20px;
+		background: #1677cc;
+		color: white;
+		border: none;
+		cursor: pointer;
+	}
+	
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 25px;
+	}
+	
+	th, td {
+		border: 1px solid #ccc;
+		padding: 12px;
+		text-align: left;
+	}
+	
+	th {
+		background: #234;
+		color: white;
+	}
+	
+	.total {
+		margin-top: 20px;
+		font-weight: bold;
+	}
+
+</style>
+
+<title>Buscador de tecnologias</title>
+
+</head>
+<body>
+<div class="contenedor">
+	<h1>BUSCADOR DE TECNOLOGÍAS</h1>
+	
+	<h3>Buscar tecnologia</h3>
+	
+	<!-- FORMULARIO -->
+	
+	<form method="get" th:action="@{/}">
+	
+		<input
+			type="text"
+			name="buscar"
+			placeholder="Introduce Java, Cloud, Oracle ... "
+			th:value="${buscar}">
+		<button type="submit"> BUSCAR </button>
+	
+		<a th:href="@{/}">MOSTRAR TODOS</a>
+	
+	</form>
+	
+	<!-- TABLA DE RESULTADOS -->
+	
+	<h3>Resultados de búsqueda</h3>
+	
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>NOMBRE</th>
+				<th>CATEGORIA</th>
+				<th>DESCRIPCIÓN</th>
+			</tr>
+		</thead>
+		
+		<tbody>
+			<tr th:each="tec : ${tecnologias}">
+				<td th:text="${tec.id}"></td>
+				<td th:text="${tec.nombre}"></td>
+				<td th:text="${tec.categoria}"></td>
+				<td th:text="${tec.descripcion}"></td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(tecnologias) }">
+				<td colspan="4">No se han encontrado resultados.</td>
+			</tr>
+		</tbody>
+	</table>
+	
+	<!-- TOTAL RESULTADOS -->
+	
+	<p class="total">Total de resultados:<span th:text="${total}"></span></p>
+</div>
+</body>
+</html>

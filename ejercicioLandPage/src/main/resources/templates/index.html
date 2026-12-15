@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Llegada de trenes</title>
+    <style>
+        :root {
+            --morado: #830051;
+            --morado-oscuro: #5a0037;
+            --acento: #f4a300;
+            --fondo: #f6f3f5;
+            --texto: #2b2b2b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Cabecera */
+        header { background: var(--morado); color: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+        .barra { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; }
+        .logo span { color: var(--acento); }
+        nav a { margin-left: 22px; font-weight: 500; opacity: .9; }
+        nav a:hover { opacity: 1; color: var(--acento); }
+
+        /* Banner */
+        .banner { position: relative; max-height: 380px; overflow: hidden; background: var(--morado-oscuro); }
+        .banner img { width: 100%; height: 380px; object-fit: cover; display: block; }
+        .banner-texto { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; max-width: 1100px; margin: 0 auto; padding: 0 20px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+        .banner-texto h1 { font-size: clamp(1.8rem, 5vw, 3rem); max-width: 600px; }
+        .banner-texto p { font-size: 1.15rem; margin: 10px 0 22px; max-width: 520px; }
+        .boton { display: inline-block; background: var(--acento); color: #222; padding: 12px 26px; border-radius: 30px; font-weight: 700; text-shadow: none; width: fit-content; transition: transform .15s; }
+        .boton:hover { transform: translateY(-2px); }
+
+        /* Contenido */
+        .contenido { max-width: 1100px; margin: 36px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 0 28px; }
+        .contenido h2 { grid-column: 1; grid-row: 1; }
+        .contenido .tarjeta { grid-column: 1; grid-row: 2; }
+        .contenido aside { grid-column: 2; grid-row: 2; align-self: start; }
+        h2 { color: var(--morado); margin-bottom: 16px; font-size: 1.6rem; }
+        .tarjeta { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 3px 14px rgba(0,0,0,.08); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 480px; }
+        thead th { background: var(--morado); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; }
+        thead th:first-child { border-radius: 8px 0 0 8px; }
+        thead th:last-child { border-radius: 0 8px 8px 0; }
+        tbody td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+        tbody tr:hover { background: #fbeef6; }
+        .hora { font-weight: 700; color: var(--morado); font-variant-numeric: tabular-nums; }
+        .flecha { color: var(--acento); font-weight: 700; }
+        .vacio { text-align: center; padding: 30px; color: #777; }
+
+        /* Publicidad */
+        aside { display: flex; flex-direction: column; gap: 20px; }
+        .anuncio { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,.08); transition: transform .2s; }
+        .anuncio:hover { transform: translateY(-4px); }
+        .anuncio small { display: block; text-align: center; font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: #999; padding: 6px 0 0; }
+        .anuncio img { width: 100%; display: block; }
+
+        /* Pie de página */
+        footer { background: var(--morado-oscuro); color: #ddd; margin-top: 50px; }
+        .pie { max-width: 1100px; margin: 0 auto; padding: 36px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+        .pie h3 { color: #fff; margin-bottom: 10px; font-size: 1.05rem; }
+        .pie li { list-style: none; margin-bottom: 6px; }
+        .pie li a:hover { color: var(--acento); }
+        .redes { display: flex; gap: 12px; margin-top: 8px; }
+        .redes a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; transition: background .2s; }
+        .redes a:hover { background: var(--acento); color: #222; }
+        .redes svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+        .copy { text-align: center; padding: 14px; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; }
+
+        @media (max-width: 860px) {
+            .contenido { grid-template-columns: 1fr; }
+            .contenido h2, .contenido .tarjeta, .contenido aside { grid-column: 1; grid-row: auto; }
+            aside { margin-top: 24px; }
+            aside { flex-direction: row; flex-wrap: wrap; }
+            .anuncio { flex: 1 1 260px; }
+            nav a { margin-left: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CABECERA -->
+<header>
+    <div class="barra">
+        <a href="#" class="logo">Tren<span>Express</span></a>
+        <nav>
+            <a href="#salidas">Horarios</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <img th:src="@{/img/banner.svg}" alt="Tren circulando al atardecer">
+    <div class="banner-texto">
+        <h1>Viaja cómodo, llega puntual</h1>
+        <p>Consulta en un momento las salidas y llegadas de todos nuestros trenes.</p>
+        <a class="boton" href="#salidas">Ver horarios</a>
+    </div>
+</section>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="contenido">
+
+    <h2 id="salidas">Salidas y llegadas</h2>
+
+    <div class="tarjeta">
+        <table>
+            <thead>
+            <tr>
+                <th>Hora de salida</th>
+                <th>Origen</th>
+                <th>Hora de llegada</th>
+                <th>Destino</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${trenes}">
+                <td class="hora" th:text="${t.hora_salida}">06:30</td>
+                <td th:text="${t.origen}">Madrid</td>
+                <td class="hora" th:text="${t.hora_llegada}">09:00</td>
+                <td><span class="flecha">&rarr;</span> <span th:text="${t.destino}">Barcelona</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(trenes)}">
+                <td colspan="4" class="vacio">No hay trenes disponibles en este momento.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PUBLICIDAD -->
+    <aside id="ofertas">
+        <a class="anuncio" href="#">
+            <small>Publicidad</small>
+            <img th:src="@{/img/publicidad_oferta.svg}" alt="Oferta: 20% de descuento en tu primer viaje">
+        </a>
+        <a class="anuncio" href="#">
+            <small>Publicidad</small>
+            <img th:src="@{/img/publicidad_viaja.svg}" alt="Viaja en grupo y ahorra">
+        </a>
+    </aside>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer id="contacto">
+    <div class="pie">
+        <div>
+            <h3>TrenExpress</h3>
+            <p>Información de horarios de trenes de forma rápida y sencilla.</p>
+        </div>
+        <div>
+            <h3>Enlaces</h3>
+            <ul>
+                <li><a href="#salidas">Horarios</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Síguenos</h3>
+            <div class="redes">
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+                <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">X</a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                </a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="copy">
+        &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> TrenExpress. Todos los derechos reservados.
+    </div>
+</footer>
+
+</body>
+</html>

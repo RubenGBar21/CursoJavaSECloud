@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>POKÉWORLD - El mundo Pokémon</title>
+
+<style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: Arial, Helvetica, sans-serif;
+		background: #f4f6fa;
+		color: #1d2440;
+		line-height: 1.5;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	/* CABECERA */
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 16px 8%;
+		background: #cc0000;
+		border-bottom: 4px solid #ffcb05;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 24px;
+		font-weight: bold;
+		letter-spacing: 1px;
+		color: #ffcb05;
+	}
+
+	.pokeball {
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		border: 3px solid #1d2440;
+		background: linear-gradient(#fff 0 42%, #1d2440 42% 58%, #fff 58% 100%);
+		position: relative;
+	}
+
+	.pokeball::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 8px;
+		height: 8px;
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		background: #fff;
+		border: 2px solid #1d2440;
+	}
+
+	nav a {
+		margin-left: 24px;
+		color: #fff;
+		font-size: 15px;
+		transition: color .2s;
+	}
+
+	nav a:hover {
+		color: #ffcb05;
+	}
+
+	/* BANNER */
+	.banner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		min-height: 420px;
+		padding: 60px 8%;
+		color: #fff;
+		background:
+			linear-gradient(rgba(20, 30, 70, .70), rgba(20, 30, 70, .70)),
+			url("https://images.unsplash.com/photo-1613771404721-1f92d799e49f?w=1600&q=80")
+			center / cover no-repeat;
+		background-color: #1d2440;
+	}
+
+	.banner h1 {
+		font-size: 44px;
+		margin-bottom: 14px;
+	}
+
+	.banner h1 span {
+		color: #ffcb05;
+	}
+
+	.banner p {
+		font-size: 18px;
+		margin-bottom: 28px;
+		max-width: 620px;
+	}
+
+	.boton {
+		display: inline-block;
+		padding: 12px 28px;
+		background: #ffcb05;
+		color: #1d2440;
+		font-weight: bold;
+		border-radius: 6px;
+		transition: background .2s, transform .2s;
+	}
+
+	.boton:hover {
+		background: #e6b800;
+		transform: translateY(-2px);
+	}
+
+	/* POKÉMON */
+	.pokemons {
+		padding: 70px 8%;
+		text-align: center;
+	}
+
+	.pokemons h2 {
+		font-size: 32px;
+		margin-bottom: 8px;
+	}
+
+	.subtitulo {
+		color: #6b7488;
+		margin-bottom: 40px;
+	}
+
+	.contenedor-pokemons {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		gap: 24px;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.pokemon {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		border-radius: 12px;
+		overflow: hidden;
+		border-top: 5px solid var(--tipo, #cc0000);
+		box-shadow: 0 4px 14px rgba(29, 36, 64, .08);
+		transition: transform .25s, box-shadow .25s;
+	}
+
+	.pokemon:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 10px 24px rgba(29, 36, 64, .18);
+	}
+
+	.imagen {
+		position: relative;
+		background: radial-gradient(circle at center, #fff 30%, #e9edf5 100%);
+	}
+
+	.imagen img {
+		display: block;
+		width: 100%;
+		height: 220px;
+		object-fit: contain;
+		padding: 16px;
+	}
+
+	.numero {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+		padding: 3px 10px;
+		font-size: 13px;
+		font-weight: bold;
+		color: #55607a;
+		background: #fff;
+		border: 1px solid #d5dbe8;
+		border-radius: 20px;
+	}
+
+	.pokemon-info {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: 18px;
+	}
+
+	.pokemon-info h3 {
+		font-size: 19px;
+		margin-bottom: 8px;
+	}
+
+	.tipos {
+		display: flex;
+		justify-content: center;
+		flex-wrap: nowrap;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	.tipo {
+		padding: 3px 14px;
+		font-size: 12px;
+		font-weight: bold;
+		letter-spacing: .5px;
+		text-transform: uppercase;
+		color: #fff;
+		background: var(--tipo, #cc0000);
+		border-radius: 20px;
+	}
+
+	.pokemon-info p {
+		flex: 1;
+		font-size: 14px;
+		color: #55607a;
+	}
+
+	/* Colores por tipo */
+	.electrico { --tipo: #e6b800; }
+	.fuego     { --tipo: #f0642a; }
+	.planta    { --tipo: #3f9e4d; }
+	.agua      { --tipo: #3d8fe0; }
+	.fantasma  { --tipo: #5c5f9e; }
+	.normal    { --tipo: #8a8f98; }
+	.dragon    { --tipo: #5a6fd6; }
+	.psiquico  { --tipo: #d9558b; }
+	.volador   { --tipo: #7f9ee0; }
+	.veneno    { --tipo: #a844c0; }
+
+	/* VENTAJAS */
+	.ventajas {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-around;
+		gap: 24px;
+		padding: 40px 8%;
+		background: #fff4c2;
+		text-align: center;
+	}
+
+	.ventaja h3 {
+		font-size: 17px;
+		margin-bottom: 4px;
+	}
+
+	.ventaja p {
+		font-size: 14px;
+		color: #55607a;
+	}
+
+	/* FOOTER */
+	footer {
+		padding: 40px 8% 24px;
+		background: #1d2440;
+		color: #fff;
+		text-align: center;
+		border-top: 4px solid #ffcb05;
+	}
+
+	footer h3 {
+		font-size: 22px;
+		color: #ffcb05;
+		margin-bottom: 6px;
+	}
+
+	footer p {
+		font-size: 13px;
+		color: #c5cce0;
+	}
+
+	.redes {
+		margin: 18px 0;
+	}
+
+	.redes a {
+		margin: 0 12px;
+		color: #fff;
+		font-size: 14px;
+		transition: color .2s;
+	}
+
+	.redes a:hover {
+		color: #ffcb05;
+	}
+
+	/* RESPONSIVE */
+	@media (max-width: 600px) {
+		header {
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		nav a {
+			margin: 0 10px;
+		}
+
+		.banner h1 {
+			font-size: 32px;
+		}
+	}
+</style>
+
+</head>
+
+<body>
+
+	<!-- CABECERA -->
+
+	<header>
+
+		<div class="logo">
+			<span class="pokeball"></span>
+			POKÉWORLD
+		</div>
+
+		<nav>
+			<a href="#inicio">Inicio</a>
+			<a href="#pokemons">Pokémon</a>
+			<a href="#contacto">Contacto</a>
+		</nav>
+
+	</header>
+
+	<!-- BANNER -->
+
+	<section class="banner" id="inicio">
+
+		<h1>Descubre el mundo <span>Pokémon</span></h1>
+
+		<p>Conoce a los Pokémon más populares, sus tipos y sus características.</p>
+
+		<a href="#pokemons" class="boton">Ver Pokémon</a>
+
+	</section>
+
+
+	<section class="pokemons" id="pokemons">
+
+		<h2>Pokémon destacados</h2>
+
+		<p class="subtitulo">
+			Una selección de los compañeros más queridos de la región de Kanto.
+		</p>
+
+		<div class="contenedor-pokemons">
+
+			<!-- POKÉMON 1 -->
+
+			<article class="pokemon electrico">
+
+				<div class="imagen">
+					<span class="numero">#025</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+						alt="Pikachu">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Pikachu</h3>
+
+					<div class="tipos">
+						<span class="tipo electrico">Eléctrico</span>
+					</div>
+
+					<p>
+						Almacena electricidad
+						en las bolsas de sus mejillas y la libera en forma
+						de potentes descargas.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 2 -->
+
+			<article class="pokemon fuego">
+
+				<div class="imagen">
+					<span class="numero">#006</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png"
+						alt="Charizard">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Charizard</h3>
+
+					<div class="tipos">
+						<span class="tipo fuego">Fuego</span>
+						<span class="tipo volador">Volador</span>
+					</div>
+
+					<p>
+						Surca los cielos en busca de rivales fuertes.
+						La llama de su cola indica su estado de ánimo
+						y su energía.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 3 -->
+
+			<article class="pokemon planta">
+
+				<div class="imagen">
+					<span class="numero">#001</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+						alt="Bulbasaur">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Bulbasaur</h3>
+
+					<div class="tipos">
+						<span class="tipo planta">Planta</span>
+						<span class="tipo veneno">Veneno</span>
+					</div>
+
+					<p>
+						Lleva una semilla en el lomo desde que nace.
+						Absorbe la luz del sol para crecer y ganar fuerza.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 4 -->
+
+			<article class="pokemon agua">
+
+				<div class="imagen">
+					<span class="numero">#007</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png"
+						alt="Squirtle">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Squirtle</h3>
+
+					<div class="tipos">
+						<span class="tipo agua">Agua</span>
+					</div>
+
+					<p>
+						Se protege dentro de su caparazón y lanza
+						potentes chorros de agua a sus oponentes.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 5 -->
+
+			<article class="pokemon fantasma">
+
+				<div class="imagen">
+					<span class="numero">#094</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png"
+						alt="Gengar">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Gengar</h3>
+
+					<div class="tipos">
+						<span class="tipo fantasma">Fantasma</span>
+						<span class="tipo veneno">Veneno</span>
+					</div>
+
+					<p>
+						Se esconde en las sombras y le encanta gastar
+						bromas. Su sonrisa siniestra es inconfundible.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 6 -->
+
+			<article class="pokemon normal">
+
+				<div class="imagen">
+					<span class="numero">#143</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png"
+						alt="Snorlax">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Snorlax</h3>
+
+					<div class="tipos">
+						<span class="tipo normal">Normal</span>
+					</div>
+
+					<p>
+						Pasa la mayor parte del día durmiendo. Cuando
+						despierta, necesita comer enormes cantidades
+						de comida.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 7 -->
+
+			<article class="pokemon dragon">
+
+				<div class="imagen">
+					<span class="numero">#149</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png"
+						alt="Dragonite">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Dragonite</h3>
+
+					<div class="tipos">
+						<span class="tipo dragon">Dragón</span>
+						<span class="tipo volador">Volador</span>
+					</div>
+
+					<p>
+						Pese a su gran tamaño, es amable y vuela
+						rápidamente. Se dice que rescata a los
+						marineros en alta mar.
+					</p>
+
+				</div>
+			</article>
+
+			<!-- POKÉMON 8 -->
+
+			<article class="pokemon psiquico">
+
+				<div class="imagen">
+					<span class="numero">#150</span>
+					<img
+						src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+						alt="Mewtwo">
+				</div>
+
+				<div class="pokemon-info">
+
+					<h3>Mewtwo</h3>
+
+					<div class="tipos">
+						<span class="tipo psiquico">Psíquico</span>
+					</div>
+
+					<p>
+						Pokémon legendario creado mediante ingeniería
+						genética. Posee un poder psíquico extraordinario.
+					</p>
+
+				</div>
+			</article>
+
+		</div>
+
+	</section>
+
+
+	<!-- VENTAJAS -->
+
+	<section class="ventajas">
+
+		<div class="ventaja">
+
+			<h3>🔎 Información detallada</h3>
+
+			<p>Tipos y descripciones de cada Pokémon.</p>
+
+		</div>
+
+		<div class="ventaja">
+
+			<h3>🌍 Todas las regiones</h3>
+
+			<p>Desde Kanto hasta las últimas generaciones.</p>
+
+		</div>
+
+		<div class="ventaja">
+
+			<h3>⭐ Contenido para fans</h3>
+
+			<p>Hecho por y para entrenadores.</p>
+
+		</div>
+
+	</section>
+
+	<!-- FOOTER -->
+
+	<footer id="contacto">
+
+		<h3>POKÉWORLD</h3>
+
+		<p>
+			Tu web de confianza sobre el mundo Pokémon.
+		</p>
+
+		<div class="redes">
+
+			<a href="https://www.facebook.com/" target="_blank">
+				Facebook
+			</a>
+
+			<a href="https://www.instagram.com/" target="_blank">
+				Instagram
+			</a>
+
+			<a href="https://www.youtube.com/" target="_blank">
+				YouTube
+			</a>
+
+			<a href="https://www.linkedin.com/" target="_blank">
+				LinkedIn
+			</a>
+
+		</div>
+		<p>
+			© 2026 POKÉWORLD - Todos los derechos reservados. Pokémon es una marca de Nintendo, Creatures Inc. y GAME FREAK Inc.
+		</p>
+	</footer>
+
+</body>
+
+</html>
